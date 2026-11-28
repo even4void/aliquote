@@ -74,7 +74,108 @@ getting old and it all started before TLS came up, so `http://` is as valid as
 because why not.
 
 Of course, I started simple, then wanted to add command-line arguments, and
-finally a Graphviz output.
+finally a Graphviz output, which also means pruning isolated nodes with at most
+one or two children before generating a giant SVG graph with `sfdp`. I’ll spare
+you my thoughts on double-checking with Mathematica which have excellent
+capabilities when it comes to dealing with graphs.ca This might be the subject
+of a separate post. For scripts like this, I usually just iterate in my text
+editor, and never commit anything but (sometimes) the final version.
+
+Here's the full Racket program:
+
+```racket
+#lang racket
+
+(require racket/cmdline)
+
+(define link-pattern
+  #px"(?<!\\!)\\[([^\\]]+)\\]\\(((?:https?://aliquote\\.org)?/(?:post|micro)[^)\\s\"]*)\\)")
+
+;; Normalizes full URLs to root-relative paths to avoid "/post/foo" and
+;; "https://aliquote.org/foo" be counted twice
+(define (normalize-url url)
+  (regexp-replace #px"^https?://aliquote\\.org" url ""))
+
+(define (scan-markdown-links site-dir verbose?)
+  (define content-dir (build-path site-dir "post"))
+  (unless (directory-exists? content-dir)
+    (raise-user-error 'scan-links "Content directory not found: ~a" content-dir))
+
+  (define md-files
+    (sort
+     (for/list ([p (in-directory content-dir)]
+                #:when (and (file-exists? p)
+                            (path-has-extension? p #".md")))
+       p)
+     path<?))
+
+  (define unique-urls (mutable-set))
+
+  (define total-links
+    (for/sum ([md-file (in-list md-files)])
+      (define text (file->string md-file))
+      (define matches (regexp-match* link-pattern text #:match-select cdr))
+      (unless (null? matches)
+        (when verbose?
+          (printf "\n~a:\n" md-file))
+        (for ([m (in-list matches)])
+          (define anchor (first m))
+          (define url (second m))
+          (set-add! unique-urls (normalize-url url))
+          (when verbose?
+            (printf "  - [~a](~a)\n" anchor url))))
+      (length matches)))
+
+  (define total-pages (length md-files))
+  (define unique-count (set-count unique-urls))
+  (define avg-links
+    (if (zero? total-pages)
+        0.0
+        (/ (exact->inexact total-links) total-pages)))
+
+  (printf "--- Summary ---\n")
+  (printf "Total pages scanned: ~a\n" total-pages)
+  (printf "Total internal links: ~a\n" total-links)
+  (printf "Unique internal links: ~a\n" unique-count)
+  (printf "Average links per page: ~a\n" (~r avg-links #:precision 2)))
+
+(module+ main
+  (define verbose? (make-parameter #f))
+  (define site-path (make-parameter "."))
+
+  (command-line
+   #:program "better-sitemap"
+   #:once-each
+   [("-v" "--verbose") "Output all matched links per page"
+                                  (verbose? #t)]
+   [("-p" "--path") dir "Path to the Hugo site root directory (default: .)"
+                            (site-path dir)])
+
+  (scan-markdown-links (site-path) (verbose?)))
+```
+
+This version does not include the generation of the dot file. As you may notice,
+regex pattern are as awful as in Vim. Except the double escape of back-slashes,
+it's quite the same as the `LINK` pattern in Python, after accounting for
+possible site root issue. This works fine as a first pass, though. Problems
+began to arise when it came to filtering the subcomponents of the graph.
+
+```racket
+(define (prune-low-degree-edges edges [min-deg 3])
+  (define deg (make-hash))
+  (for ([e (in-list edges)])
+    (define u (first e))
+    (define v (second e))
+    (hash-update! deg u add1 0)
+    ;; Avoid double-counting self-loops
+    (unless (equal? u v)
+      (hash-update! deg v add1 0)))
+
+  (filter (λ (e)
+            (and (>= (hash-ref deg (first e) 0) min-deg)
+                 (>= (hash-ref deg (second e) 0) min-deg)))
+          edges))
+```
 
 {{% music %}}Bananarama • *Give In To Me*{{% /music %}}
 
