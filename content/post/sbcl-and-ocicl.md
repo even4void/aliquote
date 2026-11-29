@@ -14,7 +14,7 @@ to `ros exec` the main executable.
 
 So I decided I would go with SBCL alone, and I thought it was a good opportunity
 to install [OCICL][2] along the way. This would also allow me to use another
-vibe-coded project, [icl][3].
+great project, [icl][3].
 
 If everything goes okay for you, you should end up with something like:
 

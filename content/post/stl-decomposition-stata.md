@@ -1,7 +1,7 @@
 ---
 title: "STL decomposition using Stata"
 date: 2026-11-25T20:40:40+01:00
-draft: true
+draft: false
 tags: ["statistics", "stata"]
 categories: ["2026"]
 ---
@@ -20,7 +20,7 @@ integration, which is available since Stata 16. Please forgive me, but I’ve on
 ever used Stata up to version 15, and I don't really want to use Python for that
 very specific purpose even if I'm now on Stata 19.
 
-I’ve come up with a result that looks more or less like something and is, at the
+I came up with a result that looks more or less like something and is, at the
 very least, open to interpretation using a gross approximation: no LOESS, no
 adaptive linear interpolation, nothing fancy and just moving averages all along.
 In a nutshell, let's assume `value` is the variable that stores my measurements
@@ -36,30 +36,21 @@ sort minuteday day_idx
 by minuteday: gen diurnal = (detrended[_n-3] + detrended[_n-2] + detrended[_n-1] + detrended + detrended[_n+1] + detrended[_n+2] + detrended[_n+3]) / 7
 tsset time, delta(60000)
 gen remainder = value - trend - diurnal
-
 ```
 
 While it's easy to compute the trend as a 24-hour moving average, I choose to
 use a 7-day centered moving average of the detrended values for each specific
-minute of the day to capture the diurnal cycle.
+minute of the day to capture the diurnal cycle. This means I average the exact
+same time of day across a rolling 7-day window with the hope of taking into
+account a slowly evolving daily seasonal pattern. Not sure whether this is the
+right thing to do in my case, but the result looks okay at first sight.
 
-Let's consider the [nottem][2] dataset used in R `stats::stl`, for which the
-command `plot(stl(nottem, s.window = 7, t.window = 50, t.jump = 1))` produces
-the following decomposition into trend, seasonal, and remainder:
+{{< figure src="/img/2026-11-29-20-28-50.png" >}}
 
-{{< figure src="/img/2026-11-26-13-17-23.png" >}}
-
-Average air temperatures at Nottingham Castle were collected each month between
-1920 and 1939 (240 observations in total). Here's a solution using `ucm` which I
-found by browsing [Stata list][3]:
+After that, I came across a possible alternative to classicla STL decomposition
+using `ucm`, thanks to the [Stata list][3]:
 
 ```stata
-import delimited https://aliquote.org/pub/nottem.csv
-drop v1
-gen time = tm(1920m1) + _n - 1
-gen month = month(dofm(time))
-format time %tm
-tsset time
 quietly ucm x, model(llevel) seasonal(12)
 predict trend, trend smethod(smooth)
 predict seasonal, seasonal smethod(smooth)
@@ -69,62 +60,6 @@ predict remainder, residuals smethod(smooth)
 Plotting the different components is done as follows:
 
 ```stata
-tsline x, title("") xtitle("") ytitle("Raw data") xlabel(,nolabels) name(g1, replace)
-tsline trend, title("") xtitle("") ytitle("Trend") xlabel(,nolabels) name(g2, replace)
-tsline seasonal, title("") xtitle("") ytitle("Seasonal") xlabel(,nolabels) name(g3, replace)
-tsline remainder, title("") xtitle("") ytitle("Remainder") xlabel(,format(%tmCY)) name(g4, replace)
-graph combine g1 g2 g3 g4, cols(1) ysize(8)
-```
-
-Compare to this simpler version where we do not use a LOESS smoother but rather
-a moving average via `tssmooth` and the same parameters for the smoothing window
-(seasonal = 7 lags; trend = 50 lags; forget about the linear interpolation.
-
-```stata
-keep x-month
-tssmooth ma trend = x, window(6 1 5)
-gen detrended = x - trend
-bysort month: egen seasonal = mean(detrended)
-gen remainder = x - trend - seasonal
-```
-
-This, however, performs poorly which might be explained by the use of a moving
-average
-
-```stata
-keep x-month
-gen trend = 0
-gen seasonal = 0
-gen detrended = .
-gen deseasonalized = .
-
-forvalues inner = 1/6 {
-    replace detrended = x - trend
-    replace seasonal = .
-
-    forvalues m = 1/12 {
-        tempvar s_m
-        quietly lowess detrended time if month == `m', bwidth(0.6) generate(`s_m') nograph
-        quietly replace seasonal = `s_m' if month == `m'
-        drop `s_m'
-    }
-
-    tempvar ma1 ma2 ma3 lowpass
-    tssmooth ma `ma1' = seasonal, window(6 1 5)
-    tssmooth ma `ma2' = `ma1', window(5 1 6)
-    tssmooth ma `ma3' = `ma2', window(1 1 1)
-    quietly lowess `ma3' time, bwidth(0.1) generate(`lowpass') nograph
-    replace seasonal = seasonal - `lowpass'
-    drop `ma1' `ma2' `ma3' `lowpass'
-
-    replace deseasonalized = x - seasonal
-    tempvar tr_new
-    quietly lowess deseasonalized time, bwidth(0.1) generate(`tr_new') nograph
-    replace trend = `tr_new'
-    drop `tr_new'
-}
-
-gen remainder = x - trend - seasonal
 ```
 
 {{% music %}}Sixth June • *Fear of Money*{{% /music %}}
