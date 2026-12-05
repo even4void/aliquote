@@ -64,7 +64,7 @@ twoway (rspike pct0 pct1 lwt3, horizontal lcolor(gs11) lwidth(medthick)) ///
   grid glcolor(gs14) glpattern(solid)) xscale(range(0 `=7/100')) ///
   ytitle("Mother age") ylabel(1 2 3, valuelabel angle(0) noticks grid glcolor(gs14) glpattern(solid)) ///
   yscale(range(`=5/10' `=35/10') noline) plotregion(lcolor(none))
-restore:w
+restore
 
 ```
 

@@ -32,7 +32,7 @@ The `car` of the above expression is just 1, and its `cdr` is `(2 3 4)`. And mos
 
 Finally, I should note that Rainer Joswig provides a good overview of [cons and memory allocation](https://stackoverflow.com/a/2256613) in Lisp, and why consing may add a bit of overhead to a program. And Paul Graham discusses extensively the use of cons vs. macros in his book [_On Lisp_](http://www.paulgraham.com/onlisptext.html) (I still have to manage to find some time to read it more seriously one day!).
 
-In Python, lists are implemented as vectors, not as single linked lists (in this case, you would probably want to try a [deque](https://docs.python.org/3/library/collections.html#collections.deque)). However, it is quite easy to adapt the definition of `cons`, `car` and `cdr` discussed in the [SICP](https://mitpress.mit.edu/sites/default/files/sicp/full-text/book/book-Z-H-14.html#%_sec_2.1.3) (nicely typesetted [PDF here](http://web.mit.edu/alexmv/6.037/sicp.pdf)) as closures:
+In Python, lists are implemented as vectors, not as single linked lists (in this case, you would probably want to try a [deque](https://docs.python.org/3/library/collections.html#collections.deque)). However, it is quite easy to adapt the definition of `cons`, `car` and `cdr` discussed in the SICP (§2.1.3) (nicely typesetted [PDF here](http://web.mit.edu/alexmv/6.037/sicp.pdf)) as closures:
 
 ```lisp
 (define (cons x y)

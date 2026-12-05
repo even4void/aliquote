@@ -27,7 +27,7 @@ Another common task that appears a lot (at least in the very first Euler problem
 
 Common Lisp code is available on [Rosetta](https://rosettacode.org/wiki/Miller–Rabin_primality_test#Common_Lisp), but you may well spend some time inspecting Steve Losh's [code on Github](https://github.com/sjl/euler/blob/master/src/primes.lisp), it is quite instructive. The author also provides his own implementation of fast modular exponentiation, which otherwise is discussed in the SICP textbook. Indeed, Fermat's Little Theorem says that if $n$ is a prime number and $a$ is any positive integer less than $n$, then $a$ raised to the $n$-th power is congruent to $a$ modulo $n$. The idea of the Fermat probabilistic test is thus to pick a random number $a < n$ and to compute the remainder of $a^n\ \text{mod}\ n$. If the result is not equal to $a$, then $n$ is certainly not prime. Otherwise, chances are good that $n$ is prime. As for Miller-Rabin test, trying more values of $a$ will increase our confidence in the result.
 
-Here is a simple version of fast modular exponentiation in Scheme available on the [Community Scheme Wiki](http://community.schemewiki.org/?sicp-ex-1.27): (Note that this is also available in the [online version](https://mitpress.mit.edu/sites/default/files/sicp/full-text/book/book-Z-H-11.html#%_sec_1.2.6) of the SICP.)
+Here is a simple version of fast modular exponentiation in Scheme available on the [Community Scheme Wiki](http://community.schemewiki.org/?sicp-ex-1.27): (Note that this is also available in the [online version](https://mitpress.mit.edu/sites/default/files/sicp/full-text/book/book-Z-H-11.html) of the SICP (§1.2.6).)
 
 ```scheme
 (define (square x) (* x x))
