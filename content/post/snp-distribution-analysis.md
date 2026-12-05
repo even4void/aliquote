@@ -35,14 +35,14 @@ chrm = SplitBy[sdata, First];
 The file is expected to be sorted by contig and by genomic coordinates but it
 doesn't cost much to sort things out again before splitting the nested list by
 contig ID. Indeed, genomic positions are indexed for each contig so the analysis
-must be carried out for each contig separately. Let's look a the first contig to
+must be carried out for each contig separately. Let's look at the first contig to
 see how it goes:
 
 ```wolfram
 Histogram[Differences[chrm[[1]][[All, 2]]], {50}]
 ```
 
-This provides the distribution of succesive differences between each SNP with a
+This provides the distribution of successive differences between each SNP with a
 bin size of 50 bp. Now, let's apply this to all contig:
 
 ```wolfram
@@ -65,10 +65,10 @@ How does it compare to a Negative Binomial Distribution, with parameters
 estimated by maximum likelihood from the observed data?
 
 ```wolfram
-Plot[{CDF[xd, x], 
-  CDF[NegativeBinomialDistribution[n, p] /. params, x]}, {x, 0, 500}, 
- Exclusions -> None, PlotStyle -> Thick, PlotRange -> {All, {0, 1}}, 
- PlotLegends -> Placed[{"Empirical", "Model"}, {Right, Bottom}], 
+Plot[{CDF[xd, x],
+  CDF[NegativeBinomialDistribution[n, p] /. params, x]}, {x, 0, 500},
+ Exclusions -> None, PlotStyle -> Thick, PlotRange -> {All, {0, 1}},
+ PlotLegends -> Placed[{"Empirical", "Model"}, {Right, Bottom}],
  ImageSize -> Large]
 ```
 

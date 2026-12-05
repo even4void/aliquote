@@ -40,4 +40,4 @@ model (Negative Binomial Distribution) showed there's room for improvement.
 
 [1]: /post/snp-distribution-analysis/
 [2]: /post/dna-sequence-probability/
-[3]: https://www.microbiologyresearch.org/content/journal/mgen/10.1099/mgen.0.000243?crawler=true
+[3]: https://www.microbiologyresearch.org/content/journal/mgen/10.1099/mgen.0.000243

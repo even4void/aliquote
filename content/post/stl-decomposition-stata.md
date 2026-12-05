@@ -1,7 +1,7 @@
 ---
 title: "STL decomposition using Stata"
 date: 2026-11-25T20:40:40+01:00
-draft: false
+draft: true
 tags: ["statistics", "stata"]
 categories: ["2026"]
 ---
@@ -28,7 +28,7 @@ while `time` is the `tsset`ed date variable, with a `delta(60000)`. Here is the
 code:
 
 ```stata
-tssmooth ma trend = value, window(720 1 719)
+tssmooth ma trend = value, window(720 1 720)
 gen detrended = value - trend
 gen minuteday = hh(time)*60 + mm(time)
 gen day_idx = floor(dofc(time))
@@ -38,20 +38,28 @@ tsset time, delta(60000)
 gen remainder = value - trend - diurnal
 ```
 
-While it's easy to compute the trend as a 24-hour moving average, I choose to
-use a 7-day centered moving average of the detrended values for each specific
-minute of the day to capture the diurnal cycle. This means I average the exact
-same time of day across a rolling 7-day window with the hope of taking into
-account a slowly evolving daily seasonal pattern. Not sure whether this is the
-right thing to do in my case, but the result looks okay at first sight.
+Surely there's a more elegant way to do this. While it's easy to compute the
+trend as a 24-hour moving average, I choose to use a 7-day centered moving
+average of the detrended values for each specific minute of the day to capture
+the diurnal cycle. This means I average the exact same time of day across a
+rolling 7-day window with the hope of taking into account a slowly evolving
+daily seasonal pattern. Not sure whether this is the right thing to do in my
+case, but the result looks okay at first sight. Contrary to STL, moving average
+is more sensitive to extremal values or sharp variations.
 
 {{< figure src="/img/2026-11-29-20-28-50.png" >}}
 
-After that, I came across a possible alternative to classicla STL decomposition
-using `ucm`, thanks to the [Stata list][3]:
+After that, I came across a possible alternative to classical STL decomposition
+using `ucm`, thanks to the [Stata list][3]. However, the seasonal component is
+limited to 52 epochs, so I downsampled the series to 30 minutes instead.
 
 ```stata
-quietly ucm x, model(llevel) seasonal(12)
+gen double time_30m = floor(time / 1800000) * 1800000
+format time_30m %tc
+collapse (mean) value, by(time_30m)
+tsset time_30m, delta(1800000)
+tsfill
+quietly ucm x, model(lltrend) seasonal(48)
 predict trend, trend smethod(smooth)
 predict seasonal, seasonal smethod(smooth)
 predict remainder, residuals smethod(smooth)
