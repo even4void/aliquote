@@ -28,12 +28,16 @@ SNPs is largely inhomogeneous, with highly conserved or core regions in part of
 the genome and highly variable ones in other accessory regions.[^2] This, of
 course, depends on the species of interest, but this is how it approximately
 works in Ascomycete genomes. Our previous attempt with an overdispersed Poisson
-model (Negative Binomial Distribution) showed there's room for improvement.
+model (Negative Binomial Distribution) showed there's room for improvement. o
+
+I've tried fitting a mixture of Negative Binomial and a flat Gaussian to account
+for the long tailed behavior, but even with simulated data I couldn't get good
+parameter fit.
 
 {{% music %}}Machines of Loving Grace • *Animal Mass*{{% /music %}}
 
-[^1]: We discussed a related issue, [Finding a DNA sequence in a genome][2], a
-    while ago already.
+[^1]: We discussed a related issue a while ago already, see [Finding a DNA
+    sequence in a genome][2], .
 
 [^2]: McCarthy, C.G.P. & Fitzpatrick, D.A. (2019). [Pan-genome analyses of model
     fungal species][3]. Microbial Genomics, 5(2): 1-23.
