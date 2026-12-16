@@ -2,20 +2,17 @@
 title: "Linear regression in Rust"
 date: 2026-05-20T10:03:01+02:00
 draft: false
-tags: ["rust", "statistics"]
+tags: ["statistics"]
 categories: ["2026"]
 ---
 
-
-{{% alert note %}}
-<small>[2026-07-17]</small><br>
-This is a short note I wrote two months ago when I was studying the design of
-the [ndarray][1] Rust library. I intended to complete the project with some
-tests and output some plot using any Gnuplot crate I would find but I lost
-interest in this project in the mean time. I guess this is just for posterity
-now. However, it was a fun exercise and I really enjoyed malaxing some Rust code
-for a statistical toy project.
-{{% /alert %}}
+{{% alert note %}} <small>[2026-07-17]</small><br> This is a short note I wrote
+two months ago when I was studying the design of the [ndarray][1] Rust library.
+I intended to complete the project with some tests and output some plot using
+any Gnuplot crate I would find but I lost interest in this project in the mean
+time. I guess this is just for posterity now. However, it was a fun exercise and
+I really enjoyed malaxing some Rust code for a statistical toy project. {{%
+/alert %}}
 
 Lately, I've been playing with some Rust. I found a toy example of linear
 regression in Rust: [Linear Regression in Rust][2]. Be sure to check the
