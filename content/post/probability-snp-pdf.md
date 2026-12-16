@@ -51,8 +51,7 @@ two-component mixture was enough for the reference strain, but I ran short of
 time before submitting the paper. And there's a lot of literature review that I
 would need to do beforehand.
 
-{{< figure src="/img/2026-12-16-09-25-05.png" caption="Survival function for the
-tail of the distributions (reference in blue)" >}}
+{{< figure src="/img/2026-12-16-09-25-05.png" caption=`Survival function for the tail of the distributions (reference in blue)` >}}
 
 For the final version of the article, I settled to analyse empirical CDFs,
 together with 1-Wasserstein distances between target and reference strains. This
@@ -61,8 +60,7 @@ target strain, with classical 20% MAPQ and PHRED threshold), some of Mathematica
 built-in functions have gone haywire so I rewrote the empirical CDF and
 Wasserstein distance myself. Here's how it looks like on a log scale:
 
-{{< figure src="/img/2026-12-15-21-46-53.png" caption="Empirical CDFs for
-various strains and the reference strain (solid black)" >}}
+{{< figure src="/img/2026-12-15-21-46-53.png" caption=`Empirical CDFs for various strains and the reference strain (solid black)` >}}
 
 Clearly, the target strains exhibit a tail-shifted inter-variant distance
 distribution, with an average increase of 100–120 bp compared to the reference

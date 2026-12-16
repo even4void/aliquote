@@ -1,7 +1,7 @@
 ---
 title: "Weighted Random Walk"
 date: 2026-12-02T21:26:07+01:00
-draft: true
+draft: false
 tags: ["racket"]
 categories: ["2026"]
 ---
@@ -54,7 +54,7 @@ The author also defined a `Distribution` function which is rewritten as follows:
 ```
 
 As you may have noted, I'm relying on the `math/distributions` module
-(`discrete-dist` and `sample`). Last step is to make a nice image of all of
+(`discrete-dist` and `sample`). Last step is to build a nice image of all of
 this:
 
 ```racket
@@ -77,6 +77,12 @@ this:
         #:x-label "Bin"
         #:y-label "Time step (top = 0)"))
 ```
+
+An example of using symmetric weights, like the author did, would be
+`(array-plot (distribution 50 100 '(1 1 1)))` (middle panel below). And here are
+some examples with various settings (left `'(5 1 1)`, right `'(1 1 2)`):
+
+{{< fluid_imgs "pure-u-1-3|/img/wrw-511.png" "pure-u-1-3|/img/wrw-111.png" "pure-u-1-3|/img/wrw-112.png" >}}
 
 {{% music %}}outlands • *Com Ocean (Sacred Animals vs Outlands)*{{% /music %}}
 
