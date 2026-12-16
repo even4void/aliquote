@@ -10,6 +10,10 @@ clean:
 
 build:
 	@echo "\033[0;32m[+] Building public files in $(LOCAL_DIR)\033[0m"
+	hugo
+
+build-clean:
+	@echo "\033[0;32m[+] Building (+gc +minify) public files in $(LOCAL_DIR)\033[0m"
 	hugo --gc --minify
 
 serve:
