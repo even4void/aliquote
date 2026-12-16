@@ -78,6 +78,9 @@ this:
         #:y-label "Time step (top = 0)"))
 ```
 
+This heatmap-like plot is something I used to build a bivariate density plot for
+a [toy example][3] earlier this year.
+
 An example of using symmetric weights, like the author did, would be
 `(array-plot (distribution 50 100 '(1 1 1)))` (middle panel below). And here are
 some examples with various settings (left `'(5 1 1)`, right `'(1 1 2)`):
@@ -88,3 +91,4 @@ some examples with various settings (left `'(5 1 1)`, right `'(1 1 2)`):
 
 [1]: https://tali.link
 [2]: https://tali.link/posts/random-walks/
+[3]: /pub/bivariate-gaussian-density.rkt
