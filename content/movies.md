@@ -24,6 +24,7 @@ a lot of screen time today.
 <td><em>Rating</em></td>
 </tr>
 
+<tr><td><a href="https://www.netflix.com/fr/title/81708404">Legends</a></td><td>2026</td><td>1 (6)</td><td>&#9733;&#9733;&#9733;&#9734;&#9734;</td></tr>
 <tr><td><a href="https://www.netflix.com/title/81610327">Harry Hole</a></td><td>2026</td><td>1 (9)</td><td>&#9733;&#9733;&#9733;&#9734;&#9734;</td></tr>
 <tr><td><a href="https://www.netflix.com/title/81744420">Run away</a></td><td>2026</td><td>1 (8)</td><td>&#9733;&#9733;&#9733;&#9734;&#9734;</td></tr>
 <tr><td><a href="https://www.netflix.com/title/81509368">I will find you</a></td><td>2026</td><td>1 (8)</td><td>&#9733;&#9733;&#9733;&#9734;&#9734;</td></tr>
