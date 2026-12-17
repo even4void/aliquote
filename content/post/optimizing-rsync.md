@@ -7,10 +7,10 @@ categories: ["2026"]
 ---
 
 For a long time now I've been using a simple Makefile to sync my website with
-GitHub and deploy it on a personal server. Basic task are just `serve` and
-`deploy`. The `deploy` part take care of syncing GH and the remote server. As
-files accumulated in the `public` directory, all this syncing start to feel less
-snappy than it used to be some years ago.
+GitHub and deploy it on a personal server. Basic tasks are just `serve` and
+`deploy`. The `deploy` part takes care of syncing GH and the remote server. As
+files accumulated in the `public` directory, all this syncing stuff started to
+feel less snappy than it used to be some years ago.
 
 As for an illustration, here's the original file transfers which will serve as
 the baseline in what follows:
@@ -22,14 +22,14 @@ make deploy  9,07s user 2,12s system 14% cpu 1:17,45 total
 ```
 
 I know I can do better because I already got a significant speed up on my shell
-scripts that take care of updating my system and backing up part of it on a
-media SD. First off, it's best to install a recent version from Homebrew. My
-`$PATH` is defined so that `/opt/homebrew/bin` is the very first entry. Here,
-`rsync -a` will check both file size and modification time while Hugo updates
-timestamps after every new build. I don't use the `--delete` because I still
-have some leftovers on the remote server that I never take time to inspect once
-for all. Also, ssh handshake overhead probably adds some extra ms to the
-totalled timing.
+scripts that take care of backing up part of it on a media SD. First off, it's
+best to install a recent version from Homebrew. My `$PATH` is defined so that
+`/opt/homebrew/bin` is the very first entry. Here, `rsync -a` will check both
+file size and modification time while Hugo updates timestamps after every new
+build. I don't use the `--delete` because I still have some leftovers on the
+remote server that I never take time to inspect once for all. Also, ssh
+handshake overhead probably adds some extra ms to the totalled timing. To sum
+up, I'm sending all the files over and over again on the remote server.
 
 I decided to try out a different upload strategy relying on checksums rather
 than timestamps (`-c`) and to send the whole file (`-W`) instead of delta
@@ -48,8 +48,8 @@ As can be seen, this was not a great improvement: 1 minute and 17 seconds for
 definitely not a great idea.
 
 I ended up with what I will call the "best strategy" so far, namely compress
-everything you can, switch from `-c` to `--size-only`, all this without wasting
-time on images or videos:
+everything we can, switch from `-c` to `--size-only`, all this without wasting
+time on images, videos and other tarballs:
 
 ```shell
 rsync -aWz --size-only --skip-compress=jpg/jpeg/png/webp/gif/mp4/mp3/woff2/zip/gz \
@@ -76,7 +76,7 @@ total size is 1.310.989.686  speedup is 3.059,67
 With all those new default parameters, I went from 41.6 s down to 6.1 s. After
 removing the `--gc --minify` Hugo flags from the build step, I got a further
 improvement, which is not really apparent from the first unminified file
-transfer, but show large improvements over successive runs:
+transfer, but show larger improvements over successive runs:
 
 ```shell
 Number of files: 13.494 (reg: 7.554, dir: 5.940)
@@ -154,10 +154,11 @@ Template Metrics:
 ```
 
 I'll need to find a way to optimize those partials and templates at some point.
+
 Likewise, I guess it is possible to reduce GitHub transfer payload. As of this
 writing, I only enabled background maintenance, and I will check back if
-optimizing local packing improves the transfer rate. Other interesting things I
-need to pay attention to:
+optimizing local packing improves the whole transfer rate. Other interesting
+things I need to pay attention to:
 
 ```shell
 git config --global pack.useSparse true
