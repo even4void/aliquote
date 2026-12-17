@@ -1,7 +1,7 @@
 ---
 title: "Optimizing rsync for Hugo"
-date: 2026-12-16T20:26:40+01:00
-draft: true
+date: 2026-12-17T19:38:15+01:00
+draft: false
 tags: ["this"]
 categories: ["2026"]
 ---
@@ -12,7 +12,7 @@ GitHub and deploy it on a personal server. Basic task are just `serve` and
 files accumulated in the `public` directory, all this syncing start to feel less
 snappy than it used to be some years ago.
 
-As for an illustration, here's the original file transfert which will serve as
+As for an illustration, here's the original file transfers which will serve as
 the baseline in what follows:
 
 ```shell
@@ -49,13 +49,11 @@ definitely not a great idea.
 
 I ended up with what I will call the "best strategy" so far, namely compress
 everything you can, switch from `-c` to `--size-only`, all this without wasting
-time on images or videos and with a persistent ssh socket to skip login
-handshake:
+time on images or videos:
 
 ```shell
-rsync -aWz --size-only --skip-compress=jpg/jpeg/png/webp/gif/mp4/mp3/woff2/zip/gz --info=stats2 \
-    -e "ssh -T -x -o ControlMaster=auto -o ControlPath=/tmp/ssh-%r@%h:%p -o ControlPersist=15m" \
-   ${LOCAL_DIR}/ ${USER}@${HOST}:~/${HOST_DIR} 
+rsync -aWz --size-only --skip-compress=jpg/jpeg/png/webp/gif/mp4/mp3/woff2/zip/gz \
+   --info=stats2 ${LOCAL_DIR}/ ${USER}@${HOST}:~/${HOST_DIR} 
 
 Number of files: 13.494 (reg: 7.554, dir: 5.940)
 Number of created files: 0
@@ -106,19 +104,27 @@ Now on a cold fresh run, I finally got interesting timing:
 Number of files: 13.494 (reg: 7.554, dir: 5.940)
 Number of created files: 0
 Number of deleted files: 0
-Number of regular files transferred: 0
-Total file size: 1.321.382.519 bytes
-Total transferred file size: 0 bytes
-Literal data: 0 bytes
+Number of regular files transferred: 3
+Total file size: 1.321.383.005 bytes
+Total transferred file size: 20.818.536 bytes
+Literal data: 20.818.536 bytes
 Matched data: 0 bytes
 File list size: 49.152
-File list generation time: 0,002 seconds
+File list generation time: 0,003 seconds
 File list transfer time: 0,000 seconds
-Total bytes sent: 404.443
-Total bytes received: 23.966
+Total bytes sent: 5.749.060
+Total bytes received: 24.014
 
-sent 404.443 bytes  received 23.966 bytes  27.639,29 bytes/sec
-total size is 1.321.382.519  speedup is 3.084,39
+sent 5.749.060 bytes  received 24.014 bytes  549.816,57 bytes/sec
+total size is 1.321.383.005  speedup is 228,89
+```
+
+A 0 bytes transfer is now almost instant, pending the Hugo and Git i/o
+operations:
+
+```shell
+sent 400.586 bytes  received 23.966 bytes  77.191,27 bytes/sec
+total size is 1.321.383.005  speedup is 3.112,42
 ```
 
 There are still some bottlenecks which are on the Hugo part, like I have some
@@ -148,5 +154,19 @@ Template Metrics:
 ```
 
 I'll need to find a way to optimize those partials and templates at some point.
+Likewise, I guess it is possible to reduce GitHub transfer payload. As of this
+writing, I only enabled background maintenance, and I will check back if
+optimizing local packing improves the transfer rate. Other interesting things I
+need to pay attention to:
+
+```shell
+git config --global pack.useSparse true
+git config --global pack.threads 0
+```
+
+The first command is supposed to help with object counting on large repositories
+with large histories, while the second asks to use all CPU cores when
+compressing files. I still don't have a clear idea of how this behaves on newest
+macOS with E/P cores (same for `make -j`, by the way), but we'll see.
 
 {{% music %}}Soft Cell • *Chips on My Shoulder*{{% /music %}}
