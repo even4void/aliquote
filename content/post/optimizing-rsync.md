@@ -77,7 +77,8 @@ total size is 1.310.989.686  speedup is 3.059,67
 
 With all those new default parameters, I went from 41.6 s down to 6.1 s. After
 removing the `--gc --minify` Hugo flags from the build step, I got a further
-improvement, which is not apparent from the first unminified file transfer:
+improvement, which is not really apparent from the first unminified file
+transfer, but show large improvements over successive runs:
 
 ```shell
 Number of files: 13.494 (reg: 7.554, dir: 5.940)
@@ -99,7 +100,7 @@ total size is 1.321.382.519  speedup is 52,56
 make deploy  8,16s user 2,61s system 27% cpu 38,500 total
 ```
 
-But on a cold fresh run, with no new file, I finally got interesting timing:
+Now on a cold fresh run, I finally got interesting timing:
 
 ```shell
 Number of files: 13.494 (reg: 7.554, dir: 5.940)

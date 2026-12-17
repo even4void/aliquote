@@ -30,5 +30,4 @@ deploy: build commit
 	@echo "\033[0;32m[+] Updating remote server\033[0m"
 	# rsync -az ${LOCAL_DIR}/ ${USER}@${HOST}:~/${HOST_DIR}
 	rsync -aWz --size-only --skip-compress=jpg/jpeg/png/webp/gif/mp4/mp3/woff2/zip/gz --info=stats2 \
-	-e "ssh -T -x -o ControlMaster=auto -o ControlPath=/tmp/ssh-%r@%h:%p -o ControlPersist=15m" \
 	${LOCAL_DIR}/ ${USER}@${HOST}:~/${HOST_DIR}/
