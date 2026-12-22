@@ -16,6 +16,9 @@ build-clean:
 	@echo "\033[0;32m[+] Building (+gc +minify) public files in $(LOCAL_DIR)\033[0m"
 	hugo --gc --minify
 
+draft:
+	${EDITOR:-vim} "$(hugo list drafts | qsv lens -m --echo-column path)"
+
 serve:
 	hugo server -D -F --renderToMemory
 
@@ -28,6 +31,5 @@ deploy: build commit
 	@echo "\033[0;32m[+] Syncing on GitHub\033[0m"
 	git push
 	@echo "\033[0;32m[+] Updating remote server\033[0m"
-	# rsync -az ${LOCAL_DIR}/ ${USER}@${HOST}:~/${HOST_DIR}
 	rsync -aWz --size-only --skip-compress=jpg/jpeg/png/webp/gif/mp4/mp3/woff2/zip/gz --info=stats2 \
 	${LOCAL_DIR}/ ${USER}@${HOST}:~/${HOST_DIR}/
