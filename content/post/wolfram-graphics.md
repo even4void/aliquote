@@ -54,12 +54,11 @@ fig01 = GraphicsGrid[
 {{< figure src="/img/2026-12-22-21-37-06.png" >}}
 
 At least the colors are okay, but the y-axis exhibits varying ranges, subtitle
-are not informative at all (Stata label were lost during importing). So here's a
+are not informative at all (Stata labels were lost during importing). So here's a
 better version:
 
 ```wolfram
 lbls = <|1 -> "1.6/1.6", 2 -> "1.6/0.7", 3 -> "0.7/0.7"|>;
-genotypes = Sort[Keys[grouped]];
 ymax = Max[Table[HistogramList[grouped[g][[All, "age"]], {5}][[2]],
   {g, genotypes}]];
 

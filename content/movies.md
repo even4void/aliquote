@@ -24,7 +24,7 @@ a lot of screen time today.
 <td><em>Rating</em></td>
 </tr>
 
-<tr><td><a href="https://www.netflix.com/fr/title/81708404">Legends</a></td><td>2026</td><td>1 (6)</td><td>&#9733;&#9733;&#9733;&#9734;&#9734;</td></tr>
+<tr><td><a href="https://www.netflix.com/fr/title/81708404">Legends</a></td><td>2026</td><td>1 (6)</td><td>&#9733;&#9733;&#9733;&#9733;&#9734;</td></tr>
 <tr><td><a href="https://www.netflix.com/title/81610327">Harry Hole</a></td><td>2026</td><td>1 (9)</td><td>&#9733;&#9733;&#9733;&#9734;&#9734;</td></tr>
 <tr><td><a href="https://www.netflix.com/title/81744420">Run away</a></td><td>2026</td><td>1 (8)</td><td>&#9733;&#9733;&#9733;&#9734;&#9734;</td></tr>
 <tr><td><a href="https://www.netflix.com/title/81509368">I will find you</a></td><td>2026</td><td>1 (8)</td><td>&#9733;&#9733;&#9733;&#9734;&#9734;</td></tr>
@@ -50,7 +50,7 @@ a lot of screen time today.
 <tr><td><a href="https://en.wikipedia.org/wiki/Midnight_Mass_(miniseries)">Sermons de minuit</a></td><td>2023</td><td>1 (7)</td><td>&#9733;&#9733;&#9734;&#9734;&#9734;</td></tr>
 <tr><td><a href="https://en.wikipedia.org/wiki/Obliterated">Obliterated</a></td><td>2023</td><td>1 (8)</td><td>&#9733;&#9733;&#9734;&#9734;&#9734;</td></tr>
 <tr><td><a href="https://en.wikipedia.org/wiki/Muted_(TV_series)">El Silencio</a></td><td>2023</td><td>1 (6)</td><td>&#9733;&#9733;&#9733;&#9733;&#9734;</td></tr>
-<tr><td><a href="https://en.wikipedia.org/wiki/The_Chestnut_Man">Octobre</a></td><td>2023</td><td>1 (6)</td><td>&#9733;&#9733;&#9733;&#9733;&#9734;</td></tr>
+<tr><td><a href="https://en.wikipedia.org/wiki/The_Chestnut_Man">Octobre</a></td><td>2023+</td><td>2 (12)</td><td>&#9733;&#9733;&#9733;&#9733;&#9734;</td></tr>
 <tr><td><a href="https://en.wikipedia.org/wiki/Bodies_(2023_TV_series)">Bodies</a></td><td>2023</td><td>1 (8)</td><td>&#9733;&#9733;&#9733;&#9734;&#9734;</td></tr>
 <tr><td><a href="https://en.wikipedia.org/wiki/1899_(TV_series)">1899</a></td><td>2023</td><td>1 (8)</td><td>&#9733;&#9733;&#9733;&#9734;&#9734;</td></tr>
 <tr><td><a href="https://en.wikipedia.org/wiki/Maniac_(miniseries)">Maniac</a></td><td>2023</td><td>1 (10)</td><td>&#9733;&#9733;&#9733;&#9734;&#9734;</td></tr>
