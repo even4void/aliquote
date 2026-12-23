@@ -127,6 +127,35 @@ sent 400.586 bytes  received 23.966 bytes  77.191,27 bytes/sec
 total size is 1.321.383.005  speedup is 3.112,42
 ```
 
+{{% alert note %}} 
+<small>[2026-12-23]</small><br> Checking file sizes instead
+of checksum made deployment really fast. However, the categories and tags pages
+were not updated. A second round of try & test alternate strategies suggested I
+could use a two-pass upload: first, upload all assets (`/img/` and `/files`)
+which amount to 85% of the total size with `--size-only`, then upload the HTML
+stuff with `-c` flag. Nice idea except that the real bottleneck was probably the
+web host's disk I/O latency. In the end, I decided to make a snapshot of my
+public directory, excluding all assets, and to upload the diff between this
+snapshot and the current public directory before updating the previous snapshot
+to the current state. Computing checksums on my HD is cheap compared to the
+remote server. Here's the updated rule for my Makefile:
+
+```shell
+        @echo "\033[0;32m[+] Syncing media folders (size-only)\033[0m"
+        rsync -aW --size-only \
+                ${LOCAL_DIR}/img ${LOCAL_DIR}/files ${USER}@${HOST}:~/${HOST_DIR}
+        @echo "\033[0;32m[+] Syncing changed HTML/XML/JS (local checksum)\033[0m"
+        @mkdir -p ${SNAP1}
+        @rsync -rcn --out-format='%n' \
+                --exclude='/img/' --exclude='/files/' \
+                ${LOCAL_DIR}/ ${SNAP1}/ | grep -v '/$$' | \
+        rsync -aWz --files-from=- --info=stats2 \
+                ${LOCAL_DIR}/ ${USER}@${HOST}:~/${HOST_DIR}
+        @rsync -a --delete --exclude='/img/' --exclude='/files/' ${LOCAL_DIR}/ ${SNAP1}/
+```
+
+{{% /alert %}}
+
 There are still some bottlenecks which are on the Hugo part, like I have some
 partial and templates that take a fair amount of time:
 
