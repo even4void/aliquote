@@ -127,8 +127,6 @@ sent 400.586 bytes  received 23.966 bytes  77.191,27 bytes/sec
 total size is 1.321.383.005  speedup is 3.112,42
 ```
 
-<br>
-
 {{% alert note %}} 
 <small>[2026-12-23]</small><br> Checking file sizes instead
 of checksum made deployment really fast. However, the categories and tags pages
